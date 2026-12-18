@@ -1,0 +1,4 @@
+split,start,end,calendar_days,missing_observations,tomorrow_examples,week_examples
+train,2015-01-01,2021-12-31,2557,3,2524,2506
+validation,2022-01-01,2023-07-02,548,0,548,542
+test,2023-07-03,2024-12-31,548,11,537,501
