@@ -1,8 +1,9 @@
 """Lab 4: exploratory manifold learning, clustering and classification.
 
 Run with the project's .venv: python lab4.py
-The Excel source and generated outputs remain local; no patient records are
-sent to GitHub. All fitted embeddings are transductive research comparisons.
+The authorized anonymized Excel dataset is included alongside the script.
+Per-profile cluster assignments are generated locally and excluded from Git.
+All fitted embeddings are transductive research comparisons.
 """
 from __future__ import annotations
 

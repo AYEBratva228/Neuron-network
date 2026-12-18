@@ -1,0 +1,12 @@
+﻿feature_1,feature_2,pearson_r
+Alcohol use,Dust Allergy,0.8295302931120714
+Alcohol use,OccuPational Hazards,0.884673811079672
+Alcohol use,Genetic Risk,0.8911241076147193
+Dust Allergy,OccuPational Hazards,0.8423493083900628
+Dust Allergy,Genetic Risk,0.8097921872400129
+OccuPational Hazards,Genetic Risk,0.8936086722225107
+OccuPational Hazards,chronic Lung Disease,0.8774805530243664
+Genetic Risk,chronic Lung Disease,0.8469089465836451
+Genetic Risk,Chest Pain,0.8240096488117212
+Balanced Diet,Chest Pain,0.801989654222006
+Obesity,Coughing of Blood,0.8013339483984296

@@ -6,4 +6,6 @@ __pycache__/
 .env.*
 data/
 *.xlsx
-results/
+!/lab4/cancer_patient_dataset.xlsx
+**/results/cluster_assignments.csv
+**/results/*.html

@@ -1,0 +1,68 @@
+{
+  "source": "cancer_patient_dataset.xlsx",
+  "raw_rows": 1000,
+  "raw_columns": 25,
+  "numeric_features": [
+    "Age",
+    "Air Pollution",
+    "Alcohol use",
+    "Dust Allergy",
+    "OccuPational Hazards",
+    "Genetic Risk",
+    "chronic Lung Disease",
+    "Balanced Diet",
+    "Obesity",
+    "Smoking",
+    "Passive Smoker",
+    "Chest Pain",
+    "Coughing of Blood",
+    "Fatigue",
+    "Weight Loss",
+    "Shortness of Breath",
+    "Wheezing",
+    "Swallowing Difficulty",
+    "Clubbing of Finger Nails",
+    "Frequent Cold",
+    "Dry Cough",
+    "Snoring"
+  ],
+  "feature_count": 22,
+  "missing_or_invalid_rows": 0,
+  "conflicting_label_rows": 0,
+  "duplicate_feature_profiles_removed": 881,
+  "analysis_rows": 119,
+  "class_counts": [
+    {
+      "class": "Low",
+      "raw": 303,
+      "unique": 36
+    },
+    {
+      "class": "Medium",
+      "raw": 332,
+      "unique": 41
+    },
+    {
+      "class": "High",
+      "raw": 365,
+      "unique": 42
+    }
+  ],
+  "raw_duplicate_rows_including_id": 0,
+  "raw_duplicate_id_count": 0,
+  "iqr_flagged_cells": 0,
+  "outlier_policy": "IQR flags reported; valid values retained, not clipped",
+  "scale": "StandardScaler on all unique profiles (exploratory embeddings)",
+  "random_state": 42,
+  "python": "3.14.5",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.10.0",
+    "umap-learn": "0.6.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  }
+}
