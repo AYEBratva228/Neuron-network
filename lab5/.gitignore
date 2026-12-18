@@ -1,0 +1,7 @@
+.deps/
+.transfer/
+.venv/
+.idea/
+__pycache__/
+results/models/
+*.pyc

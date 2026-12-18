@@ -1,0 +1,7 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+joblib
+# Optional: install shap separately to use shap.PermutationExplainer.

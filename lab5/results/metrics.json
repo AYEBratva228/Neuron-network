@@ -1,0 +1,1170 @@
+{
+  "stats": {
+    "raw": 6497,
+    "red": 1599,
+    "white": 4898,
+    "missing": 0,
+    "duplicate": 1177,
+    "conflicting": 0,
+    "final": 5320,
+    "class_counts": {
+      "0": 4311,
+      "1": 1009
+    },
+    "quality_counts": {
+      "3": 30,
+      "4": 206,
+      "5": 1752,
+      "6": 2323,
+      "7": 856,
+      "8": 148,
+      "9": 5
+    },
+    "splits": {
+      "train": 3192,
+      "validation": 1064,
+      "test": 1064
+    },
+    "test_class_counts": {
+      "0": 862,
+      "1": 202
+    }
+  },
+  "models": [
+    {
+      "key": "cla_logistic",
+      "task": "classification",
+      "model": "logistic",
+      "parameters": {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      "validation": 0.5472972972972973,
+      "trials": [
+        {
+          "params": {
+            "C": 0.1,
+            "class_weight": null
+          },
+          "score": 0.3706070287539936
+        },
+        {
+          "params": {
+            "C": 0.1,
+            "class_weight": "balanced"
+          },
+          "score": 0.5472972972972973
+        },
+        {
+          "params": {
+            "C": 1,
+            "class_weight": null
+          },
+          "score": 0.38509316770186336
+        },
+        {
+          "params": {
+            "C": 1,
+            "class_weight": "balanced"
+          },
+          "score": 0.535593220338983
+        },
+        {
+          "params": {
+            "C": 10,
+            "class_weight": null
+          },
+          "score": 0.4012345679012346
+        },
+        {
+          "params": {
+            "C": 10,
+            "class_weight": "balanced"
+          },
+          "score": 0.5358361774744027
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.7208646616541353,
+        "precision": 0.38609112709832133,
+        "recall": 0.7970297029702971,
+        "f1": 0.5201938610662359,
+        "roc_auc": 0.8226723484413405,
+        "pr_auc": 0.5132860817468906
+      },
+      "confusion": [
+        [
+          606,
+          256
+        ],
+        [
+          41,
+          161
+        ]
+      ],
+      "permutation": [
+        "density",
+        "alcohol",
+        "fixed acidity",
+        "residual sugar",
+        "pH"
+      ],
+      "intrinsic": null,
+      "intercept": -0.6306800063763718,
+      "pdp": [
+        {
+          "feature": "density",
+          "first": 0.6618223298127107,
+          "last": 0.1674894571202402,
+          "minimum": 0.1674894571202402,
+          "maximum": 0.6618223298127107
+        },
+        {
+          "feature": "alcohol",
+          "first": 0.21940576305695797,
+          "last": 0.6531275509251192,
+          "minimum": 0.21940576305695797,
+          "maximum": 0.6531275509251192
+        },
+        {
+          "feature": "fixed acidity",
+          "first": 0.2825803018193549,
+          "last": 0.6131018909269281,
+          "minimum": 0.2825803018193549,
+          "maximum": 0.6131018909269281
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 2.220446049250313e-16,
+        "top": [
+          "density",
+          "alcohol",
+          "fixed acidity",
+          "residual sugar",
+          "volatile acidity"
+        ],
+        "local": [
+          {
+            "index": 1632,
+            "actual": 0.0,
+            "prediction": 0.2909396383928395,
+            "base": 0.3889987800038159,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 9.0,
+                "shap": -0.17048549933046184
+              },
+              {
+                "feature": "fixed acidity",
+                "value": 6.2,
+                "shap": -0.11079255500665539
+              },
+              {
+                "feature": "volatile acidity",
+                "value": 0.12,
+                "shap": 0.1081706371603744
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "cla_rf",
+      "task": "classification",
+      "model": "rf",
+      "parameters": {
+        "class_weight": "balanced",
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 180
+      },
+      "validation": 0.5919282511210763,
+      "trials": [
+        {
+          "params": {
+            "class_weight": null,
+            "max_depth": 8,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": 0.44816053511705684
+        },
+        {
+          "params": {
+            "class_weight": null,
+            "max_depth": 8,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": 0.4246575342465753
+        },
+        {
+          "params": {
+            "class_weight": null,
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": 0.4565916398713826
+        },
+        {
+          "params": {
+            "class_weight": null,
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": 0.4524590163934426
+        },
+        {
+          "params": {
+            "class_weight": "balanced",
+            "max_depth": 8,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": 0.5656934306569343
+        },
+        {
+          "params": {
+            "class_weight": "balanced",
+            "max_depth": 8,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": 0.5577981651376147
+        },
+        {
+          "params": {
+            "class_weight": "balanced",
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": 0.5916114790286976
+        },
+        {
+          "params": {
+            "class_weight": "balanced",
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": 0.5919282511210763
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.8280075187969925,
+        "precision": 0.5390946502057613,
+        "recall": 0.6485148514851485,
+        "f1": 0.5887640449438202,
+        "roc_auc": 0.8551204888470286,
+        "pr_auc": 0.5780795119908902
+      },
+      "confusion": [
+        [
+          750,
+          112
+        ],
+        [
+          71,
+          131
+        ]
+      ],
+      "permutation": [
+        "alcohol",
+        "density",
+        "chlorides",
+        "volatile acidity",
+        "total sulfur dioxide"
+      ],
+      "intrinsic": [
+        "alcohol",
+        "density",
+        "chlorides",
+        "volatile acidity",
+        "total sulfur dioxide"
+      ],
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "alcohol",
+          "first": 0.14948370561537228,
+          "last": 0.49740920616420614,
+          "minimum": 0.14948370561537228,
+          "maximum": 0.49740920616420614
+        },
+        {
+          "feature": "density",
+          "first": 0.36029805558638883,
+          "last": 0.23765407839074504,
+          "minimum": 0.23318393649560315,
+          "maximum": 0.36029805558638883
+        },
+        {
+          "feature": "chlorides",
+          "first": 0.3217734657934658,
+          "last": 0.22865176114009447,
+          "minimum": 0.22865176114009447,
+          "maximum": 0.3217734657934658
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 1.1102230246251565e-16,
+        "top": [
+          "alcohol",
+          "density",
+          "volatile acidity",
+          "sulphates",
+          "free sulfur dioxide"
+        ],
+        "local": [
+          {
+            "index": 1579,
+            "actual": 0.0,
+            "prediction": 0.2254298941798942,
+            "base": 0.3277260326479076,
+            "strongest": [
+              {
+                "feature": "citric acid",
+                "value": 0.09,
+                "shap": -0.05272417044118432
+              },
+              {
+                "feature": "alcohol",
+                "value": 11.3,
+                "shap": 0.04949396443320056
+              },
+              {
+                "feature": "volatile acidity",
+                "value": 0.56,
+                "shap": -0.04104483575837743
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "cla_gb",
+      "task": "classification",
+      "model": "gb",
+      "parameters": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 100
+      },
+      "validation": 0.48427672955974843,
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 100
+          },
+          "score": 0.397212543554007
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 160
+          },
+          "score": 0.4186046511627907
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 3,
+            "n_estimators": 100
+          },
+          "score": 0.4318936877076412
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 3,
+            "n_estimators": 160
+          },
+          "score": 0.46984126984126984
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "n_estimators": 100
+          },
+          "score": 0.41830065359477125
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "n_estimators": 160
+          },
+          "score": 0.4472843450479233
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "n_estimators": 100
+          },
+          "score": 0.48427672955974843
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "n_estimators": 160
+          },
+          "score": 0.4672897196261682
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.8270676691729323,
+        "precision": 0.5803571428571429,
+        "recall": 0.3217821782178218,
+        "f1": 0.4140127388535032,
+        "roc_auc": 0.8329179205623579,
+        "pr_auc": 0.5010822913707578
+      },
+      "confusion": [
+        [
+          815,
+          47
+        ],
+        [
+          137,
+          65
+        ]
+      ],
+      "permutation": [
+        "alcohol",
+        "chlorides",
+        "total sulfur dioxide",
+        "density",
+        "pH"
+      ],
+      "intrinsic": [
+        "alcohol",
+        "volatile acidity",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "sulphates"
+      ],
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "alcohol",
+          "first": 0.07085045284574991,
+          "last": 0.4044247131552106,
+          "minimum": 0.07085045284574991,
+          "maximum": 0.4044247131552106
+        },
+        {
+          "feature": "chlorides",
+          "first": 0.20815415109855892,
+          "last": 0.160722800925959,
+          "minimum": 0.15875578273017152,
+          "maximum": 0.20815415109855892
+        },
+        {
+          "feature": "total sulfur dioxide",
+          "first": 0.24037182330873355,
+          "last": 0.124384649783342,
+          "minimum": 0.124384649783342,
+          "maximum": 0.24037182330873355
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 1.1102230246251565e-16,
+        "top": [
+          "alcohol",
+          "free sulfur dioxide",
+          "volatile acidity",
+          "total sulfur dioxide",
+          "sulphates"
+        ],
+        "local": [
+          {
+            "index": 6443,
+            "actual": 0.0,
+            "prediction": 0.11617934405994575,
+            "base": 0.1908625731837428,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 11.9,
+                "shap": 0.10920319644016323
+              },
+              {
+                "feature": "total sulfur dioxide",
+                "value": 180.0,
+                "shap": -0.08880050251020653
+              },
+              {
+                "feature": "density",
+                "value": 0.98924,
+                "shap": 0.06890442923353682
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "cla_mlp",
+      "task": "classification",
+      "model": "mlp",
+      "parameters": {
+        "alpha": 0.01,
+        "hidden_layer_sizes": [
+          32,
+          16
+        ],
+        "learning_rate_init": 0.001
+      },
+      "validation": 0.4773413897280967,
+      "trials": [
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              32,
+              16
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": 0.4186046511627907
+        },
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": 0.47477744807121663
+        },
+        {
+          "params": {
+            "alpha": 0.01,
+            "hidden_layer_sizes": [
+              32,
+              16
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": 0.4773413897280967
+        },
+        {
+          "params": {
+            "alpha": 0.01,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": 0.47477744807121663
+        }
+      ],
+      "metrics": {
+        "accuracy": 0.831766917293233,
+        "precision": 0.5905511811023622,
+        "recall": 0.3712871287128713,
+        "f1": 0.45592705167173253,
+        "roc_auc": 0.8392754588683926,
+        "pr_auc": 0.5634151443933143
+      },
+      "confusion": [
+        [
+          810,
+          52
+        ],
+        [
+          127,
+          75
+        ]
+      ],
+      "permutation": [
+        "alcohol",
+        "density",
+        "free sulfur dioxide",
+        "chlorides",
+        "pH"
+      ],
+      "intrinsic": null,
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "alcohol",
+          "first": 0.06182588405082674,
+          "last": 0.38112777882020543,
+          "minimum": 0.06182588405082674,
+          "maximum": 0.38112777882020543
+        },
+        {
+          "feature": "density",
+          "first": 0.3162288387578614,
+          "last": 0.05764571823851786,
+          "minimum": 0.05764571823851786,
+          "maximum": 0.3162288387578614
+        },
+        {
+          "feature": "free sulfur dioxide",
+          "first": 0.12546955252135988,
+          "last": 0.23929079425959981,
+          "minimum": 0.12546955252135988,
+          "maximum": 0.23929079425959981
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 1.1102230246251565e-16,
+        "top": [
+          "alcohol",
+          "density",
+          "residual sugar",
+          "fixed acidity",
+          "volatile acidity"
+        ],
+        "local": [
+          {
+            "index": 3854,
+            "actual": 0.0,
+            "prediction": 0.12137418911055695,
+            "base": 0.2052196330539108,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 10.0,
+                "shap": -0.05938851453990103
+              },
+              {
+                "feature": "residual sugar",
+                "value": 1.6,
+                "shap": -0.04790521988731488
+              },
+              {
+                "feature": "volatile acidity",
+                "value": 0.21,
+                "shap": 0.023564941341568238
+              }
+            ]
+          },
+          {
+            "index": 2775,
+            "actual": 1.0,
+            "prediction": 0.013794107058780463,
+            "base": 0.2052196330539108,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 9.4,
+                "shap": -0.08192285216600201
+              },
+              {
+                "feature": "density",
+                "value": 0.9984,
+                "shap": -0.08033377048692192
+              },
+              {
+                "feature": "residual sugar",
+                "value": 11.1,
+                "shap": 0.04598376254795098
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "reg_rf",
+      "task": "regression",
+      "model": "rf",
+      "parameters": {
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "n_estimators": 180
+      },
+      "validation": -0.5312595610524026,
+      "trials": [
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": -0.5394427330230346
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": -0.5386418605108414
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 4,
+            "n_estimators": 100
+          },
+          "score": -0.5393280087357751
+        },
+        {
+          "params": {
+            "max_depth": 10,
+            "min_samples_leaf": 4,
+            "n_estimators": 180
+          },
+          "score": -0.5373953783888951
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 100
+          },
+          "score": -0.5328698348956807
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 2,
+            "n_estimators": 180
+          },
+          "score": -0.5312595610524026
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 4,
+            "n_estimators": 100
+          },
+          "score": -0.5344295507354581
+        },
+        {
+          "params": {
+            "max_depth": null,
+            "min_samples_leaf": 4,
+            "n_estimators": 180
+          },
+          "score": -0.5335775311460541
+        }
+      ],
+      "metrics": {
+        "mae": 0.5129004786723302,
+        "rmse": 0.6660359539031285,
+        "r2": 0.4056490414387327
+      },
+      "confusion": null,
+      "permutation": [
+        "alcohol",
+        "volatile acidity",
+        "free sulfur dioxide",
+        "sulphates",
+        "total sulfur dioxide"
+      ],
+      "intrinsic": [
+        "alcohol",
+        "volatile acidity",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "sulphates"
+      ],
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "alcohol",
+          "first": 5.473967054673722,
+          "last": 6.4757018077601405,
+          "minimum": 5.469690753567421,
+          "maximum": 6.4757018077601405
+        },
+        {
+          "feature": "volatile acidity",
+          "first": 6.003697008177008,
+          "last": 5.507037380952381,
+          "minimum": 5.507037380952381,
+          "maximum": 6.003697008177008
+        },
+        {
+          "feature": "free sulfur dioxide",
+          "first": 5.438504426807761,
+          "last": 5.954732477954145,
+          "minimum": 5.438504426807761,
+          "maximum": 5.954732477954145
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 0.0,
+        "top": [
+          "alcohol",
+          "volatile acidity",
+          "free sulfur dioxide",
+          "sulphates",
+          "total sulfur dioxide"
+        ],
+        "local": [
+          {
+            "index": 5993,
+            "actual": 6.0,
+            "prediction": 5.587222222222223,
+            "base": 5.908684689153439,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 10.8,
+                "shap": -0.20410916372721888
+              },
+              {
+                "feature": "volatile acidity",
+                "value": 0.2,
+                "shap": 0.1478125918577313
+              },
+              {
+                "feature": "sulphates",
+                "value": 0.35,
+                "shap": -0.12144483024691365
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "reg_gb",
+      "task": "regression",
+      "model": "gb",
+      "parameters": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "n_estimators": 160
+      },
+      "validation": -0.5488588924144849,
+      "trials": [
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 100
+          },
+          "score": -0.5729741909874351
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 160
+          },
+          "score": -0.5606648672599034
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 3,
+            "n_estimators": 100
+          },
+          "score": -0.5584242653244311
+        },
+        {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 3,
+            "n_estimators": 160
+          },
+          "score": -0.5501775537459987
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "n_estimators": 100
+          },
+          "score": -0.5547566063079982
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 2,
+            "n_estimators": 160
+          },
+          "score": -0.5488588924144849
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "n_estimators": 100
+          },
+          "score": -0.5521744618733274
+        },
+        {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 3,
+            "n_estimators": 160
+          },
+          "score": -0.5499310830800294
+        }
+      ],
+      "metrics": {
+        "mae": 0.5266880378280997,
+        "rmse": 0.6792121626777277,
+        "r2": 0.3819003065195161
+      },
+      "confusion": null,
+      "permutation": [
+        "alcohol",
+        "volatile acidity",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "sulphates"
+      ],
+      "intrinsic": [
+        "alcohol",
+        "volatile acidity",
+        "free sulfur dioxide",
+        "total sulfur dioxide",
+        "sulphates"
+      ],
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "alcohol",
+          "first": 5.474832027108779,
+          "last": 6.47012494409394,
+          "minimum": 5.474832027108779,
+          "maximum": 6.47012494409394
+        },
+        {
+          "feature": "volatile acidity",
+          "first": 6.061781392588864,
+          "last": 5.544382697577573,
+          "minimum": 5.544382697577573,
+          "maximum": 6.061945199473412
+        },
+        {
+          "feature": "free sulfur dioxide",
+          "first": 5.2291364725681335,
+          "last": 5.907950323701305,
+          "minimum": 5.2291364725681335,
+          "maximum": 5.907950323701305
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 1.7763568394002505e-15,
+        "top": [
+          "alcohol",
+          "volatile acidity",
+          "free sulfur dioxide",
+          "total sulfur dioxide",
+          "sulphates"
+        ],
+        "local": [
+          {
+            "index": 1765,
+            "actual": 6.0,
+            "prediction": 5.567451588731083,
+            "base": 5.830044835217609,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 9.6,
+                "shap": -0.24771127562488723
+              },
+              {
+                "feature": "total sulfur dioxide",
+                "value": 197.0,
+                "shap": -0.16196690827932164
+              },
+              {
+                "feature": "free sulfur dioxide",
+                "value": 39.0,
+                "shap": 0.08867212512219072
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "reg_mlp",
+      "task": "regression",
+      "model": "mlp",
+      "parameters": {
+        "alpha": 0.001,
+        "hidden_layer_sizes": [
+          32,
+          16
+        ],
+        "learning_rate_init": 0.001
+      },
+      "validation": -0.5472742355116581,
+      "trials": [
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              32,
+              16
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": -0.5472742355116581
+        },
+        {
+          "params": {
+            "alpha": 0.001,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": -0.553756373911856
+        },
+        {
+          "params": {
+            "alpha": 0.01,
+            "hidden_layer_sizes": [
+              32,
+              16
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": -0.5489729053043542
+        },
+        {
+          "params": {
+            "alpha": 0.01,
+            "hidden_layer_sizes": [
+              64,
+              32
+            ],
+            "learning_rate_init": 0.001
+          },
+          "score": -0.5553787634872988
+        }
+      ],
+      "metrics": {
+        "mae": 0.53001981312754,
+        "rmse": 0.6840596633546063,
+        "r2": 0.3730461344509828
+      },
+      "confusion": null,
+      "permutation": [
+        "density",
+        "residual sugar",
+        "wine_type",
+        "volatile acidity",
+        "sulphates"
+      ],
+      "intrinsic": null,
+      "intercept": null,
+      "pdp": [
+        {
+          "feature": "density",
+          "first": 6.594365543799233,
+          "last": 5.157248753039422,
+          "minimum": 5.157248753039422,
+          "maximum": 6.594365543799233
+        },
+        {
+          "feature": "residual sugar",
+          "first": 5.537650757517453,
+          "last": 6.513671723251203,
+          "minimum": 5.537650757517453,
+          "maximum": 6.513671723251203
+        },
+        {
+          "feature": "wine_type",
+          "first": 5.543334675077494,
+          "last": 5.642385555216595,
+          "minimum": 5.543334675077494,
+          "maximum": 5.642385555216595
+        }
+      ],
+      "shap": {
+        "backend": "Monte Carlo permutation Shapley (48 paths)",
+        "max_additivity_error": 1.3322676295501878e-15,
+        "top": [
+          "density",
+          "residual sugar",
+          "volatile acidity",
+          "free sulfur dioxide",
+          "total sulfur dioxide"
+        ],
+        "local": [
+          {
+            "index": 493,
+            "actual": 6.0,
+            "prediction": 5.563570636265538,
+            "base": 5.885885823421844,
+            "strongest": [
+              {
+                "feature": "volatile acidity",
+                "value": 0.69,
+                "shap": -0.6044960664896857
+              },
+              {
+                "feature": "density",
+                "value": 1.0002,
+                "shap": -0.5250782364658136
+              },
+              {
+                "feature": "wine_type",
+                "value": 0.0,
+                "shap": 0.44254080313330807
+              }
+            ]
+          },
+          {
+            "index": 652,
+            "actual": 5.0,
+            "prediction": 8.191130769772709,
+            "base": 5.885885823421844,
+            "strongest": [
+              {
+                "feature": "alcohol",
+                "value": 14.9,
+                "shap": 1.7203535687179565
+              },
+              {
+                "feature": "wine_type",
+                "value": 0.0,
+                "shap": 0.4051621138834275
+              },
+              {
+                "feature": "citric acid",
+                "value": 0.65,
+                "shap": 0.3137932201177198
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "environment": {
+    "python": "3.14.5",
+    "sklearn": "1.10.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.0",
+    "matplotlib": "3.10.9",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}
