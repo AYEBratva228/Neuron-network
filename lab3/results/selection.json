@@ -1,0 +1,10 @@
+{
+  "criterion": "minimum validation loss",
+  "augmentation_base": "cnn_deep",
+  "best_binary": "cnn_augmented",
+  "best_multiclass": "mobilenet_fine_tuned",
+  "saved_multiclass": [
+    "mobilenet_frozen",
+    "mobilenet_fine_tuned"
+  ]
+}

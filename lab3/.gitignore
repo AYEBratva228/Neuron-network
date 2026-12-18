@@ -1,0 +1,5 @@
+.venv/
+archive (1)/
+weights/
+*.log
+__pycache__/

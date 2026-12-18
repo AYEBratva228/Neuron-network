@@ -1,0 +1,26 @@
+{
+  "seed": 42,
+  "python": "3.13.16",
+  "os": "Windows-10-10.0.19045-SP0",
+  "cpu": "Intel64 Family 6 Model 141 Stepping 1, GenuineIntel",
+  "logical_threads": 12,
+  "torch_threads": 8,
+  "device": "cuda",
+  "cuda": "12.6",
+  "cudnn": 91002,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.8.0+cu126",
+  "torchvision": "0.23.0+cu126",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "scikit_learn": "1.10.0",
+  "matplotlib": "3.11.2",
+  "batch_size": 32,
+  "early_stopping_patience": 4,
+  "classes": [
+    "Pepper__bell___Bacterial_spot",
+    "Potato___healthy",
+    "Pepper__bell___healthy"
+  ],
+  "imagenet_weights": "IMAGENET1K_V1"
+}

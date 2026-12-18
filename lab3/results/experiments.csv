@@ -1,0 +1,8 @@
+experiment,architecture,filters,dropout,optimizer,learning_rate,batch_size,input_size,epochs_planned,epochs_completed,best_epoch,best_val_loss,best_val_accuracy,train_seconds,parameters,trainable_parameters,unfreeze_blocks,augmentation,loss_weights
+cnn_baseline,"CNN 24 → 48, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",24/48,0.0,Adam,0.001,32,224x224 RGB,12,12,12,0.08854654777881711,0.9709302325581395,11.7,14361,14361,0,False,6.584906
+cnn_deep,"CNN 24 → 48 → 96, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",24/48/96,0.0,Adam,0.001,32,224x224 RGB,12,11,7,0.02584985071836516,1.0,11.13,59097,59097,0,False,6.584906
+cnn_dropout,"CNN 24 → 48 → 96, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",24/48/96,0.35,Adam,0.001,32,224x224 RGB,12,12,10,0.026091682789630668,0.9941860465116279,11.93,59097,59097,0,False,6.584906
+cnn_sgd,"CNN 24 → 48 → 96, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",24/48/96,0.35,SGD,0.025,32,224x224 RGB,12,8,4,0.1798782043678816,0.9709302325581395,7.85,59097,59097,0,False,6.584906
+cnn_augmented,"CNN 24 → 48 → 96, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",24/48/96,0.0,Adam,0.001,32,224x224 RGB,12,12,11,0.01711377830699433,0.9941860465116279,12.67,59097,59097,0,True,6.584906
+mobilenet_frozen,"MobileNetV3-Small, ImageNet, GAP, Dense 3",,0.2,Adam,0.001,32,224x224 RGB,10,10,10,0.0640792548455263,0.9796954314720813,41.93,928739,1731,0,False,0.877746/5.779874/0.592521
+mobilenet_fine_tuned,"MobileNetV3-Small, ImageNet, GAP, Dense 3",,0.2,Adam,0.0001,32,224x224 RGB,10,10,9,0.0017880628333792699,1.0,26.73,928739,738219,4,False,0.877746/5.779874/0.592521

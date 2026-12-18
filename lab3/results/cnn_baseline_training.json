@@ -1,0 +1,21 @@
+{
+  "experiment": "cnn_baseline",
+  "architecture": "CNN 24 → 48, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",
+  "filters": "24/48",
+  "dropout": 0.0,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "input_size": "224x224 RGB",
+  "epochs_planned": 12,
+  "epochs_completed": 12,
+  "best_epoch": 12,
+  "best_val_loss": 0.08854654777881711,
+  "best_val_accuracy": 0.9709302325581395,
+  "train_seconds": 11.7,
+  "parameters": 14361,
+  "trainable_parameters": 14361,
+  "unfreeze_blocks": 0,
+  "augmentation": false,
+  "loss_weights": "6.584906"
+}

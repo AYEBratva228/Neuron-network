@@ -1,0 +1,21 @@
+{
+  "experiment": "mobilenet_fine_tuned",
+  "architecture": "MobileNetV3-Small, ImageNet, GAP, Dense 3",
+  "filters": "",
+  "dropout": 0.2,
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "batch_size": 32,
+  "input_size": "224x224 RGB",
+  "epochs_planned": 10,
+  "epochs_completed": 10,
+  "best_epoch": 9,
+  "best_val_loss": 0.0017880628333792699,
+  "best_val_accuracy": 1.0,
+  "train_seconds": 26.73,
+  "parameters": 928739,
+  "trainable_parameters": 738219,
+  "unfreeze_blocks": 4,
+  "augmentation": false,
+  "loss_weights": "0.877746/5.779874/0.592521"
+}

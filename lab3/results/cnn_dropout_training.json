@@ -1,0 +1,21 @@
+{
+  "experiment": "cnn_dropout",
+  "architecture": "CNN 24 → 48 → 96, Conv/BatchNorm/ReLU/Pool, GAP, Dense 64/1",
+  "filters": "24/48/96",
+  "dropout": 0.35,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "input_size": "224x224 RGB",
+  "epochs_planned": 12,
+  "epochs_completed": 12,
+  "best_epoch": 10,
+  "best_val_loss": 0.026091682789630668,
+  "best_val_accuracy": 0.9941860465116279,
+  "train_seconds": 11.93,
+  "parameters": 59097,
+  "trainable_parameters": 59097,
+  "unfreeze_blocks": 0,
+  "augmentation": false,
+  "loss_weights": "6.584906"
+}
