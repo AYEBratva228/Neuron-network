@@ -1,21 +1,21 @@
 ﻿method,dimension,configuration,parameters,trustworthiness,normalized_stress,warnings,selected
-MDS,2,1,"{""n_init"": 2, ""max_iter"": 250}",0.9318394024276377,0.254837723501293,,True
-MDS,2,2,"{""n_init"": 4, ""max_iter"": 450}",0.9318394024276377,0.254837723501293,,False
-MDS,3,1,"{""n_init"": 2, ""max_iter"": 250}",0.9571306783582998,0.16329577497304584,,True
-MDS,3,2,"{""n_init"": 4, ""max_iter"": 450}",0.9525595745544595,0.16023068738436066,,False
-Isomap,2,1,"{""n_neighbors"": 15}",0.9055657045426866,,,False
-Isomap,2,2,"{""n_neighbors"": 30}",0.9083424674217513,,,True
-Isomap,3,1,"{""n_neighbors"": 15}",0.9382698006738928,,,False
-Isomap,3,2,"{""n_neighbors"": 30}",0.9388787399017579,,,True
-LLE,2,1,"{""n_neighbors"": 12, ""reg"": 0.001}",0.891146023626842,,,False
-LLE,2,2,"{""n_neighbors"": 25, ""reg"": 0.01}",0.9048187390898388,,,True
-LLE,3,1,"{""n_neighbors"": 12, ""reg"": 0.001}",0.9014167986034993,,,False
-LLE,3,2,"{""n_neighbors"": 25, ""reg"": 0.01}",0.9193358502821418,,,True
-t-SNE,2,1,"{""perplexity"": 10, ""max_iter"": 1000}",0.9474769617992125,,,False
-t-SNE,2,2,"{""perplexity"": 30, ""max_iter"": 1000}",0.9566678845451224,,,True
-t-SNE,3,1,"{""perplexity"": 10, ""max_iter"": 1000}",0.8433483538342873,,,False
-t-SNE,3,2,"{""perplexity"": 30, ""max_iter"": 1000}",0.9041204887752202,,,True
-UMAP,2,1,"{""n_neighbors"": 10, ""min_dist"": 0.1}",0.9155117119311493,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",False
-UMAP,2,2,"{""n_neighbors"": 25, ""min_dist"": 0.4}",0.9480777818373727,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",True
-UMAP,3,1,"{""n_neighbors"": 10, ""min_dist"": 0.1}",0.9126537571550359,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",False
-UMAP,3,2,"{""n_neighbors"": 25, ""min_dist"": 0.4}",0.9587707546786831,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",True
+MDS,2,1,"{""n_init"": 1, ""max_iter"": 150}",0.8322313925004711,0.28123155182249726,,False
+MDS,2,2,"{""n_init"": 2, ""max_iter"": 250}",0.8363080208529615,0.2772173571395811,,True
+MDS,3,1,"{""n_init"": 1, ""max_iter"": 150}",0.9117417247660323,0.1756919680175514,,False
+MDS,3,2,"{""n_init"": 2, ""max_iter"": 250}",0.9160891903774888,0.17431954458742882,,True
+Isomap,2,1,"{""n_neighbors"": 15}",0.8083904277369511,,,False
+Isomap,2,2,"{""n_neighbors"": 30}",0.8132945166760882,,,True
+Isomap,3,1,"{""n_neighbors"": 15}",0.9118951070912631,,,False
+Isomap,3,2,"{""n_neighbors"": 30}",0.912391935179951,,,True
+LLE,2,1,"{""n_neighbors"": 12, ""reg"": 0.001}",0.7160614283022423,,,False
+LLE,2,2,"{""n_neighbors"": 25, ""reg"": 0.01}",0.8245114000376861,,,True
+LLE,3,1,"{""n_neighbors"": 12, ""reg"": 0.001}",0.8302684504742164,,,False
+LLE,3,2,"{""n_neighbors"": 25, ""reg"": 0.01}",0.9129888826078764,,,True
+t-SNE,2,1,"{""perplexity"": 10, ""max_iter"": 1000}",0.9746306136549212,,,False
+t-SNE,2,2,"{""perplexity"": 30, ""max_iter"": 1000}",0.976912128635136,,,True
+t-SNE,3,1,"{""perplexity"": 10, ""max_iter"": 1000}",0.9837267759562841,,,False
+t-SNE,3,2,"{""perplexity"": 30, ""max_iter"": 1000}",0.9859330444067583,,,True
+UMAP,2,1,"{""n_neighbors"": 10, ""min_dist"": 0.1}",0.9634710131273161,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",True
+UMAP,2,2,"{""n_neighbors"": 25, ""min_dist"": 0.4}",0.9228547201808932,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",False
+UMAP,3,1,"{""n_neighbors"": 10, ""min_dist"": 0.1}",0.9752139940958482,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",True
+UMAP,3,2,"{""n_neighbors"": 25, ""min_dist"": 0.4}",0.9605948118836757,,"compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.",False

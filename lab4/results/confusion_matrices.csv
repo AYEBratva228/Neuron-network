@@ -1,91 +1,91 @@
 ﻿method,classifier,actual,predicted,count
-MDS,Decision Tree,Low,Low,8
-MDS,Decision Tree,Low,Medium,3
-MDS,Decision Tree,Low,High,0
-MDS,Decision Tree,Medium,Low,0
-MDS,Decision Tree,Medium,Medium,12
-MDS,Decision Tree,Medium,High,0
-MDS,Decision Tree,High,Low,0
-MDS,Decision Tree,High,Medium,1
-MDS,Decision Tree,High,High,12
-MDS,Random Forest,Low,Low,9
-MDS,Random Forest,Low,Medium,2
-MDS,Random Forest,Low,High,0
-MDS,Random Forest,Medium,Low,0
-MDS,Random Forest,Medium,Medium,12
-MDS,Random Forest,Medium,High,0
-MDS,Random Forest,High,Low,0
-MDS,Random Forest,High,Medium,1
-MDS,Random Forest,High,High,12
-Isomap,Decision Tree,Low,Low,9
-Isomap,Decision Tree,Low,Medium,2
-Isomap,Decision Tree,Low,High,0
-Isomap,Decision Tree,Medium,Low,0
-Isomap,Decision Tree,Medium,Medium,12
-Isomap,Decision Tree,Medium,High,0
-Isomap,Decision Tree,High,Low,0
-Isomap,Decision Tree,High,Medium,1
-Isomap,Decision Tree,High,High,12
-Isomap,Random Forest,Low,Low,9
-Isomap,Random Forest,Low,Medium,1
-Isomap,Random Forest,Low,High,1
-Isomap,Random Forest,Medium,Low,0
-Isomap,Random Forest,Medium,Medium,12
-Isomap,Random Forest,Medium,High,0
-Isomap,Random Forest,High,Low,0
-Isomap,Random Forest,High,Medium,1
-Isomap,Random Forest,High,High,12
-LLE,Decision Tree,Low,Low,9
-LLE,Decision Tree,Low,Medium,2
-LLE,Decision Tree,Low,High,0
-LLE,Decision Tree,Medium,Low,2
-LLE,Decision Tree,Medium,Medium,10
-LLE,Decision Tree,Medium,High,0
-LLE,Decision Tree,High,Low,1
-LLE,Decision Tree,High,Medium,0
-LLE,Decision Tree,High,High,12
-LLE,Random Forest,Low,Low,9
-LLE,Random Forest,Low,Medium,2
-LLE,Random Forest,Low,High,0
-LLE,Random Forest,Medium,Low,1
-LLE,Random Forest,Medium,Medium,11
-LLE,Random Forest,Medium,High,0
-LLE,Random Forest,High,Low,0
-LLE,Random Forest,High,Medium,1
-LLE,Random Forest,High,High,12
-t-SNE,Decision Tree,Low,Low,10
-t-SNE,Decision Tree,Low,Medium,0
-t-SNE,Decision Tree,Low,High,1
-t-SNE,Decision Tree,Medium,Low,0
-t-SNE,Decision Tree,Medium,Medium,10
-t-SNE,Decision Tree,Medium,High,2
-t-SNE,Decision Tree,High,Low,0
-t-SNE,Decision Tree,High,Medium,0
-t-SNE,Decision Tree,High,High,13
-t-SNE,Random Forest,Low,Low,9
-t-SNE,Random Forest,Low,Medium,1
-t-SNE,Random Forest,Low,High,1
-t-SNE,Random Forest,Medium,Low,0
-t-SNE,Random Forest,Medium,Medium,11
-t-SNE,Random Forest,Medium,High,1
-t-SNE,Random Forest,High,Low,0
-t-SNE,Random Forest,High,Medium,0
-t-SNE,Random Forest,High,High,13
-UMAP,Decision Tree,Low,Low,9
-UMAP,Decision Tree,Low,Medium,2
-UMAP,Decision Tree,Low,High,0
-UMAP,Decision Tree,Medium,Low,0
-UMAP,Decision Tree,Medium,Medium,11
-UMAP,Decision Tree,Medium,High,1
-UMAP,Decision Tree,High,Low,0
-UMAP,Decision Tree,High,Medium,2
-UMAP,Decision Tree,High,High,11
-UMAP,Random Forest,Low,Low,9
-UMAP,Random Forest,Low,Medium,2
-UMAP,Random Forest,Low,High,0
-UMAP,Random Forest,Medium,Low,0
-UMAP,Random Forest,Medium,Medium,11
-UMAP,Random Forest,Medium,High,1
-UMAP,Random Forest,High,Low,0
-UMAP,Random Forest,High,Medium,2
-UMAP,Random Forest,High,High,11
+MDS,Decision Tree,No diabetes,No diabetes,53
+MDS,Decision Tree,No diabetes,Prediabetes,7
+MDS,Decision Tree,No diabetes,Diabetes,30
+MDS,Decision Tree,Prediabetes,No diabetes,30
+MDS,Decision Tree,Prediabetes,Prediabetes,7
+MDS,Decision Tree,Prediabetes,Diabetes,53
+MDS,Decision Tree,Diabetes,No diabetes,19
+MDS,Decision Tree,Diabetes,Prediabetes,6
+MDS,Decision Tree,Diabetes,Diabetes,65
+MDS,Random Forest,No diabetes,No diabetes,53
+MDS,Random Forest,No diabetes,Prediabetes,16
+MDS,Random Forest,No diabetes,Diabetes,21
+MDS,Random Forest,Prediabetes,No diabetes,30
+MDS,Random Forest,Prediabetes,Prediabetes,21
+MDS,Random Forest,Prediabetes,Diabetes,39
+MDS,Random Forest,Diabetes,No diabetes,19
+MDS,Random Forest,Diabetes,Prediabetes,23
+MDS,Random Forest,Diabetes,Diabetes,48
+Isomap,Decision Tree,No diabetes,No diabetes,44
+Isomap,Decision Tree,No diabetes,Prediabetes,21
+Isomap,Decision Tree,No diabetes,Diabetes,25
+Isomap,Decision Tree,Prediabetes,No diabetes,22
+Isomap,Decision Tree,Prediabetes,Prediabetes,25
+Isomap,Decision Tree,Prediabetes,Diabetes,43
+Isomap,Decision Tree,Diabetes,No diabetes,12
+Isomap,Decision Tree,Diabetes,Prediabetes,32
+Isomap,Decision Tree,Diabetes,Diabetes,46
+Isomap,Random Forest,No diabetes,No diabetes,46
+Isomap,Random Forest,No diabetes,Prediabetes,29
+Isomap,Random Forest,No diabetes,Diabetes,15
+Isomap,Random Forest,Prediabetes,No diabetes,24
+Isomap,Random Forest,Prediabetes,Prediabetes,34
+Isomap,Random Forest,Prediabetes,Diabetes,32
+Isomap,Random Forest,Diabetes,No diabetes,15
+Isomap,Random Forest,Diabetes,Prediabetes,41
+Isomap,Random Forest,Diabetes,Diabetes,34
+LLE,Decision Tree,No diabetes,No diabetes,44
+LLE,Decision Tree,No diabetes,Prediabetes,36
+LLE,Decision Tree,No diabetes,Diabetes,10
+LLE,Decision Tree,Prediabetes,No diabetes,18
+LLE,Decision Tree,Prediabetes,Prediabetes,56
+LLE,Decision Tree,Prediabetes,Diabetes,16
+LLE,Decision Tree,Diabetes,No diabetes,14
+LLE,Decision Tree,Diabetes,Prediabetes,59
+LLE,Decision Tree,Diabetes,Diabetes,17
+LLE,Random Forest,No diabetes,No diabetes,45
+LLE,Random Forest,No diabetes,Prediabetes,28
+LLE,Random Forest,No diabetes,Diabetes,17
+LLE,Random Forest,Prediabetes,No diabetes,30
+LLE,Random Forest,Prediabetes,Prediabetes,31
+LLE,Random Forest,Prediabetes,Diabetes,29
+LLE,Random Forest,Diabetes,No diabetes,17
+LLE,Random Forest,Diabetes,Prediabetes,38
+LLE,Random Forest,Diabetes,Diabetes,35
+t-SNE,Decision Tree,No diabetes,No diabetes,49
+t-SNE,Decision Tree,No diabetes,Prediabetes,25
+t-SNE,Decision Tree,No diabetes,Diabetes,16
+t-SNE,Decision Tree,Prediabetes,No diabetes,27
+t-SNE,Decision Tree,Prediabetes,Prediabetes,38
+t-SNE,Decision Tree,Prediabetes,Diabetes,25
+t-SNE,Decision Tree,Diabetes,No diabetes,23
+t-SNE,Decision Tree,Diabetes,Prediabetes,34
+t-SNE,Decision Tree,Diabetes,Diabetes,33
+t-SNE,Random Forest,No diabetes,No diabetes,46
+t-SNE,Random Forest,No diabetes,Prediabetes,28
+t-SNE,Random Forest,No diabetes,Diabetes,16
+t-SNE,Random Forest,Prediabetes,No diabetes,24
+t-SNE,Random Forest,Prediabetes,Prediabetes,38
+t-SNE,Random Forest,Prediabetes,Diabetes,28
+t-SNE,Random Forest,Diabetes,No diabetes,16
+t-SNE,Random Forest,Diabetes,Prediabetes,36
+t-SNE,Random Forest,Diabetes,Diabetes,38
+UMAP,Decision Tree,No diabetes,No diabetes,42
+UMAP,Decision Tree,No diabetes,Prediabetes,29
+UMAP,Decision Tree,No diabetes,Diabetes,19
+UMAP,Decision Tree,Prediabetes,No diabetes,23
+UMAP,Decision Tree,Prediabetes,Prediabetes,40
+UMAP,Decision Tree,Prediabetes,Diabetes,27
+UMAP,Decision Tree,Diabetes,No diabetes,11
+UMAP,Decision Tree,Diabetes,Prediabetes,52
+UMAP,Decision Tree,Diabetes,Diabetes,27
+UMAP,Random Forest,No diabetes,No diabetes,53
+UMAP,Random Forest,No diabetes,Prediabetes,21
+UMAP,Random Forest,No diabetes,Diabetes,16
+UMAP,Random Forest,Prediabetes,No diabetes,27
+UMAP,Random Forest,Prediabetes,Prediabetes,25
+UMAP,Random Forest,Prediabetes,Diabetes,38
+UMAP,Random Forest,Diabetes,No diabetes,16
+UMAP,Random Forest,Diabetes,Prediabetes,45
+UMAP,Random Forest,Diabetes,Diabetes,29

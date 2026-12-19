@@ -1,4 +1,4 @@
-﻿class,raw,unique
-Low,303,36
-Medium,332,41
-High,365,42
+﻿class,raw,unique,sample
+No diabetes,213703,98704,300
+Prediabetes,4631,2452,300
+Diabetes,35346,20188,300

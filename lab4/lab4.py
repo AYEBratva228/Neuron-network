@@ -1,7 +1,7 @@
 """Lab 4: exploratory manifold learning, clustering and classification.
 
 Run with the project's .venv: python lab4.py
-The authorized anonymized Excel dataset is included alongside the script.
+The public BRFSS 2015 three-class CSV is used alongside the script.
 Per-profile cluster assignments are generated locally and excluded from Git.
 All fitted embeddings are transductive research comparisons.
 """
@@ -32,13 +32,15 @@ from threadpoolctl import threadpool_limits
 from umap import UMAP
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT / 'cancer_patient_dataset.xlsx'
+SOURCE = ROOT / 'diabetes_012_health_indicators_BRFSS2015.csv'
 OUT = ROOT / 'results'
 SEED = 42
-CLASSES = ['Low', 'Medium', 'High']
+CLASSES = ['No diabetes', 'Prediabetes', 'Diabetes']
 COLORS = ['#2878b5', '#e69f00', '#ce4452']
 METHODS = ['MDS', 'Isomap', 'LLE', 't-SNE', 'UMAP']
-LABEL_COL = 'Level'
+LABEL_COL = 'Diabetes_012'
+FEATURES = ['BMI', 'MentHlth', 'PhysHlth', 'GenHlth', 'Age', 'Education', 'Income']
+PER_CLASS = 300
 
 
 def save_fig(fig, path):
@@ -51,9 +53,10 @@ def save_table(df, name):
 
 
 def prepare_data():
-    raw = pd.read_excel(SOURCE)
+    raw = pd.read_csv(SOURCE)
     raw.columns = raw.columns.str.strip()
-    features = [c for c in raw.columns if c not in ('Patient Id', 'Gender', LABEL_COL)]
+    features = FEATURES.copy()
+    raw[LABEL_COL] = pd.to_numeric(raw[LABEL_COL], errors='coerce')
     if len(features) < 6:
         raise ValueError('At least six numerical features are required')
     data = raw[features + [LABEL_COL]].copy()
@@ -61,7 +64,7 @@ def prepare_data():
         data[column] = pd.to_numeric(data[column], errors='coerce')
     data[features] = data[features].replace([np.inf, -np.inf], np.nan)
     nulls = data.isna().sum()
-    invalid = data.isna().any(axis=1) | ~data[LABEL_COL].isin(CLASSES)
+    invalid = data.isna().any(axis=1) | ~data[LABEL_COL].isin([0, 1, 2])
     valid = data.loc[~invalid].copy()
     # Identical feature vectors must not leak across train and test splits.
     # A profile with inconsistent labels would not have a unique target.
@@ -70,8 +73,11 @@ def prepare_data():
     unique = unambiguous.drop_duplicates(subset=features).reset_index(drop=True)
     if len(unique) < 30:
         raise ValueError('Too few distinct observations')
-    y = pd.Categorical(unique[LABEL_COL], categories=CLASSES).codes
-    x_raw = unique[features]
+    # Equal-sized stratified sample: each original class is represented adequately.
+    sample = pd.concat([g.sample(n=PER_CLASS, random_state=SEED)
+                        for _, g in unique.groupby(LABEL_COL)]).sample(frac=1, random_state=SEED).reset_index(drop=True)
+    y = sample[LABEL_COL].astype(int).to_numpy()
+    x_raw = sample[features]
     x = StandardScaler().fit_transform(x_raw)
     desc = x_raw.describe().T[['mean', 'std', 'min', 'max']].reset_index(names='feature')
     q1, q3 = x_raw.quantile(.25), x_raw.quantile(.75)
@@ -91,24 +97,25 @@ def prepare_data():
     ax.set_title('Pearson correlations — unique profiles')
     save_fig(fig, 'correlation.png')
     balance = pd.DataFrame({'class': CLASSES,
-                            'raw': raw[LABEL_COL].value_counts().reindex(CLASSES).to_numpy(),
-                            'unique': unique[LABEL_COL].value_counts().reindex(CLASSES).to_numpy()})
+                            'raw': raw[LABEL_COL].value_counts().reindex([0,1,2], fill_value=0).to_numpy(),
+                            'unique': unique[LABEL_COL].value_counts().reindex([0,1,2], fill_value=0).to_numpy(),
+                            'sample': sample[LABEL_COL].value_counts().reindex([0,1,2], fill_value=0).to_numpy()})
     save_table(balance, 'class_balance.csv')
     metadata = {'source': SOURCE.name, 'raw_rows': len(raw), 'raw_columns': len(raw.columns),
                 'numeric_features': features, 'feature_count': len(features),
                 'missing_or_invalid_rows': int(invalid.sum()), 'conflicting_label_rows': int(conflicting.sum()),
                 'duplicate_feature_profiles_removed': len(unambiguous)-len(unique),
-                'analysis_rows': len(unique), 'class_counts': balance.to_dict('records'),
-                'raw_duplicate_rows_including_id': int(raw.duplicated().sum()),
-                'raw_duplicate_id_count': int(raw['Patient Id'].duplicated().sum()),
+                'unique_rows': len(unique), 'analysis_rows': len(sample), 'class_counts': balance.to_dict('records'),
+                'sample_per_class': PER_CLASS, 'sample_policy': 'equal allocation stratified sample after removing conflicting profiles and duplicates',
+                'raw_duplicate_rows': int(raw.duplicated().sum()),
                 'iqr_flagged_cells': int(outliers.sum()),
                 'outlier_policy': 'IQR flags reported; valid values retained, not clipped',
-                'scale': 'StandardScaler on all unique profiles (exploratory embeddings)',
+                'scale': 'StandardScaler on the entire stratified sample (exploratory embeddings)',
                 'random_state': SEED, 'python': platform.python_version(),
-                'versions': {p: version(p) for p in ['numpy','scipy','pandas','openpyxl','scikit-learn',
+                'versions': {p: version(p) for p in ['numpy','scipy','pandas','scikit-learn',
                                                       'umap-learn','matplotlib','seaborn']}}
     (OUT / 'data_summary.json').write_text(json.dumps(metadata, indent=2, ensure_ascii=False), encoding='utf-8')
-    print(f'Data: {len(raw)} rows -> {len(unique)} unique profiles; {len(features)} numeric features', flush=True)
+    print(f'Data: {len(raw)} rows -> {len(unique)} unique profiles -> {len(sample)} sampled profiles; {len(features)} features', flush=True)
     return x, y, metadata
 
 
@@ -116,7 +123,7 @@ def configs(n):
     # At least two fixed configurations for every algorithm in every dimension.
     # Larger neighbour counts reduce isolated components on repeated/ordinal data.
     return {
-        'MDS': [{'n_init': 2, 'max_iter': 250}, {'n_init': 4, 'max_iter': 450}],
+        'MDS': [{'n_init': 1, 'max_iter': 150}, {'n_init': 2, 'max_iter': 250}],
         'Isomap': [{'n_neighbors': min(15, n-1)}, {'n_neighbors': min(30, n-1)}],
         'LLE': [{'n_neighbors': min(12, n-1), 'reg': .001},
                 {'n_neighbors': min(25, n-1), 'reg': .01}],
@@ -148,9 +155,9 @@ def scatter(ax, coordinates, labels, names, colors, title):
         if not len(data):
             continue
         if dim == 2:
-            ax.scatter(data[:,0], data[:,1], label=name, c=[color], s=30, alpha=.86, edgecolors='white', linewidths=.35)
+            ax.scatter(data[:,0], data[:,1], label=name, c=[color], s=14, alpha=.62, edgecolors='white', linewidths=.35)
         else:
-            ax.scatter(data[:,0], data[:,1], data[:,2], label=name, c=[color], s=27, alpha=.86, depthshade=False)
+            ax.scatter(data[:,0], data[:,1], data[:,2], label=name, c=[color], s=12, alpha=.62, depthshade=False)
     ax.set_xlabel('Component 1'); ax.set_ylabel('Component 2')
     if dim == 3:
         ax.set_zlabel('Component 3'); ax.view_init(elev=24, azim=40)
